@@ -97,9 +97,5 @@ form.onsubmit=async e=>{
  if(invalid.length){invalid[0].focus();s.textContent='Please correct the highlighted fields.';return}
  if(first){step(true);form.elements.product.focus();$('.progress').scrollIntoView({block:'center'});return}
  $('#back').disabled=true;b.disabled=true;s.textContent='Submitting…'
- try{
- const fd=new FormData(form);fd.append('form-name','contact')
-const ac=new AbortController();const t=setTimeout(()=>ac.abort(),10000);const r=await fetch('https://formsubmit.co/ajax/Ambercrestinternational@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(fd)),signal:ac.signal});clearTimeout(t);const data=await r.json().catch(()=>({}));if(!r.ok||data.success==='false')throw Error(data.message||'')
-form.reset();step(false);s.textContent='Enquiry received. We will respond shortly.';s.scrollIntoView({block:'center'})
- }catch{s.textContent='Receipt could not be confirmed. Your entries are saved on this page. Please try again.'}finally{$('#back').disabled=false;b.disabled=$('#orderStep').hidden}
+ form.submit();return
 }
