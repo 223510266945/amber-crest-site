@@ -502,7 +502,20 @@ $('publishBtn').onclick=async()=>{
     if(autoBtn)autoBtn.click();
     $('publishBtn').disabled=true;
     setStatus('Publishing to GitHub…',true);
-    const res=await ghPut('index.html',fullHtml,indexSha,'Update site via visual Website Editor');
+    const cleanHtml = (()=>{
+    const doc = new DOMParser().parseFromString(fullHtml, 'text/html');
+    ['#contacts','#footerProducts','#links','.process-list','.steps','#steps','.products-grid','#productsGrid'].forEach(sel=>{
+      doc.querySelectorAll(sel).forEach(el=>{
+        if(sel==='#contacts'){
+          el.innerHTML='<a href="https://wa.me/919103112615" target="_blank" rel="noopener">WhatsApp</a>';
+        } else {
+          el.innerHTML='';
+        }
+      });
+    });
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+  })();
+  const res=await ghPut('index.html',cleanHtml,indexSha,'Update site via visual Website Editor');
     indexSha=res.content.sha;
     setStatus('Published! Cloudflare Pages will update your live site in ~30–60 seconds.',false);
   }catch(e){setStatus('Publish failed: '+e.message,true);}
