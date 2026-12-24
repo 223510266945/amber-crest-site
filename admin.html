@@ -170,16 +170,22 @@ const b64Decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g
 const b64Encode=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i++)r+=String.fromCharCode(b[i]);return btoa(r);};
 
 function findConfigBounds(html){
-  const i=html.indexOf('"siteTitle"');
-  if(i===-1)throw new Error('Could not locate config JSON in index.html');
-  const start=html.lastIndexOf('{',i);
-  let d=0,inStr=false,esc=false;
-  for(let j=start;j<html.length;j++){
-    const c=html[j];
-    if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;}
-    else{if(c==='"')inStr=true;else if(c==='{')d++;else if(c==='}'){d--;if(d===0)return[start,j+1];}}
+  const re=/<script[^>]*>([\s\S]*?)<\/script>/gi;
+  let m;
+  while((m=re.exec(html))!==null){
+    const body=m[1];
+    if(!body.includes('"siteTitle"'))continue;
+    const base=m.index+m[0].indexOf(body);
+    const start=body.indexOf('{');
+    if(start===-1)continue;
+    let d=0,inStr=false,esc=false;
+    for(let j=start;j<body.length;j++){
+      const c=body[j];
+      if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;}
+      else{if(c==='"')inStr=true;else if(c==='{')d++;else if(c==='}'){d--;if(d===0)return[base+start,base+j+1];}}
+    }
   }
-  throw new Error('Unclosed config JSON in index.html');
+  throw new Error('Could not locate full config JSON in index.html');
 }
 
 function switchTab(tab){
