@@ -10,7 +10,7 @@ const local=h=>{
  return dest?'/'+dest.slug+h:h
 }
 nav.replaceChildren()
-for(const [i,item] of d.nav.entries()){
+for(const [i,item] of (d.nav||[]).entries()){
  const a=create('a',nav,'',item.label);a.setAttribute('href',local(item.href));a.dataset.nav=i
 }
 const navLinks=[...nav.children]
