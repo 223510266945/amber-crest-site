@@ -1,0 +1,31 @@
+{
+  "email": "",
+  "whatsapp": "",
+  "logo": "logo.png",
+  "categories": [
+    {
+      "name": "Spices & seasonings",
+      "image": "spices.jpg",
+      "alt": "Green cardamom pods in a brass scoop",
+      "specs": "",
+      "confirmed": false,
+      "description": "Whole spices and seasonings for bulk buying enquiries."
+    },
+    {
+      "name": "Textiles & fabrics",
+      "image": "cotton.jpg",
+      "alt": "Indigo and ivory cotton textiles",
+      "specs": "",
+      "confirmed": false,
+      "description": "Woven fabrics for buyers with a defined fibre, weight or finish."
+    },
+    {
+      "name": "Home & lifestyle",
+      "image": "homeware.jpg",
+      "alt": "Woven natural fibre baskets",
+      "specs": "",
+      "confirmed": false,
+      "description": "Home accessories and woven goods for retail assortments."
+    }
+  ]
+}
