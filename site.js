@@ -99,7 +99,7 @@ form.onsubmit=async e=>{
  $('#back').disabled=true;b.disabled=true;s.textContent='Submitting…'
  try{
  const fd=new FormData(form);fd.append('form-name','contact')
-const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()})
+const r=await fetch('https://formsubmit.co/ajax/Ambercrestinternational@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(fd))})
 if(!r.ok)throw Error()
 form.reset();step(false);s.textContent='Enquiry received. We will respond shortly.';s.scrollIntoView({block:'center'})
  }catch{s.textContent='Receipt could not be confirmed. Your entries are saved on this page. Please try again.'}finally{$('#back').disabled=false;b.disabled=$('#orderStep').hidden}
