@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Workspace — Ambercrest International</title>
+<style>
+  :root{--navy:#0b1f33;--navy-dark:#071524;--cream:#f5f0e6;--card:#ffffff;--gold:#dec18d;--gold-dark:#c4a163;--text:#1c2530;--muted:#687382;--border:#e2dacb;--danger:#c93b3b;--ok:#256f42}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--text)}
+  /* Login Screen */
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy);padding:24px}
+  .login-card{background:var(--cream);border-radius:12px;padding:36px 32px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .login-logo{display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+  .login-logo img{height:58px}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;text-align:center}
+  .login-card h1{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:0 0 22px;text-align:center;color:var(--navy)}
+  label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 5px}
+  input[type=text],input[type=email],input[type=password],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);font-size:14px;font-family:inherit}
+  textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5;min-height:380px;background:#0f1d2c;color:#e8eef5;border-color:#243a52}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--gold);color:var(--navy);border:none;padding:11px 18px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--gold-dark)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-full{width:100%;margin-top:20px}
+  .btn-sec{background:#fff;color:var(--navy);border:1px solid var(--border)}
+  .btn-sec:hover{background:#f0eadf}
+  .btn-del{background:transparent;color:var(--danger);border:1px solid var(--danger);padding:5px 10px;font-size:12px;border-radius:5px;cursor:pointer}
+  .note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5;text-align:center}
+  /* App Layout */
+  .app{display:none;min-height:100vh}
+  .sidebar{width:250px;background:var(--navy);color:#eef2f7;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:20px 0;overflow-y:auto}
+  .brand{padding:0 20px 18px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px}
+  .brand img{height:38px;filter:brightness(1.05)}
+  .brand-txt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .nav-group{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7e93ab;padding:18px 20px 6px}
+  .nav-btn{width:100%;text-align:left;background:transparent;border:none;color:#d6e0ec;padding:10px 20px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-left:3px solid transparent}
+  .nav-btn:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav-btn.active{background:rgba(222,193,141,.14);color:var(--gold);border-left-color:var(--gold);font-weight:600}
+  .main{margin-left:250px;padding:28px 36px;max-width:1100px}
+  @media(max-width:820px){
+    .sidebar{position:static;width:100%;flex-direction:row;flex-wrap:wrap;padding:12px}
+    .brand{border:none;padding:4px 10px}
+    .nav-group{display:none}
+    .nav-btn{width:auto;padding:8px 12px;border-left:none;border-radius:6px}
+    .main{margin-left:0;padding:18px}
+  }
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .topbar h1{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:4px 0 0;color:var(--navy)}
+  .sub-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .panel{display:none}
+  .panel.active{display:block}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;margin-bottom:18px}
+  .card h2{font-family:Georgia,serif;font-weight:400;font-size:20px;margin:0 0 12px;color:var(--navy)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:720px){.grid-2,.grid-3{grid-template-columns:1fr}}
+  .stat{background:var(--navy);color:#fff;border-radius:10px;padding:18px 20px}
+  .stat .lbl{font-size:12px;color:#b8c7d8}
+  .stat .val{font-size:32px;font-family:Georgia,serif;margin-top:6px;color:var(--gold)}
+  .cat-box{border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px;background:#faf7f2}
+  .cat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);margin-top:10px;font-weight:400}
+  .check input{width:auto}
+  .toast{padding:11px 14px;border-radius:6px;font-size:13px;margin-top:12px;display:none}
+  .toast.ok{display:block;background:#e6f4ec;border:1px solid #86c7a0;color:var(--ok)}
+  .toast.err{display:block;background:#fbeaea;border:1px solid #e09a9a;color:var(--danger)}
+</style>
+</head>
+<body>
+
+<!-- OWNER SIGN-IN -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo"><img src="logo.png" alt="Ambercrest International"></div>
+    <div class="kicker">Private Workspace</div>
+    <h1>Owner sign-in</h1>
+    <label>Repository (owner/name)</label>
+    <input type="text" id="repo" value="223510266945/amber-crest-site">
+    <label>Branch</label>
+    <input type="text" id="branch" value="main">
+    <label>GitHub Personal Access Token</label>
+    <input type="password" id="token" placeholder="github_pat_... or ghp_...">
+    <button class="btn btn-full" id="signInBtn">Sign in &amp; Load Site</button>
+    <div id="loginToast" class="toast"></div>
+    <div class="note">Your token stays strictly inside this browser’s local storage and saves edits directly to GitHub + Cloudflare Pages.</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="appView" class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="logo.png" alt="Ambercrest">
+      <span class="brand-txt">Owner</span>
+    </div>
+    <div class="nav-group">Workspace</div>
+    <button class="nav-btn active" data-tab="overview">Overview</button>
+    <a class="nav-btn" href="./" target="_blank" style="text-decoration:none">View Live Website ↗</a>
+    <div class="nav-group">Website</div>
+    <button class="nav-btn" data-tab="general">General &amp; Contact</button>
+    <button class="nav-btn" data-tab="products">Products &amp; Categories</button>
+    <button class="nav-btn" data-tab="routes">Trade Routes</button>
+    <button class="nav-btn" data-tab="html">Full HTML Editor</button>
+    <button class="nav-btn" data-tab="css">Design &amp; CSS Editor</button>
+    <button class="nav-btn" data-tab="raw">Raw Config JSON</button>
+    <div class="nav-group">Session</div>
+    <button class="nav-btn" id="logoutBtn">Sign out</button>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="sub-kicker">Ambercrest International</div>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <button class="btn" id="publishBtn">Save &amp; Publish</button>
+    </div>
+    <div id="globalToast" class="toast"></div>
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="panel active">
+      <div class="grid-3" style="margin-bottom:20px">
+        <div class="stat"><div class="lbl">Product Categories</div><div class="val" id="statCats">0</div></div>
+        <div class="stat"><div class="lbl">Trade Routes</div><div class="val" id="statRoutes">0</div></div>
+        <div class="stat"><div class="lbl">Hosting</div><div class="val" style="font-size:20px;padding-top:10px">Cloudflare Pages</div></div>
+      </div>
+      <div class="card">
+        <h2>Quick Actions</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" data-jump="products">Edit Products</button>
+          <button class="btn btn-sec" data-jump="general">Contact Settings</button>
+          <button class="btn btn-sec" data-jump="html">Edit Full HTML</button>
+          <button class="btn btn-sec" data-jump="css">Edit CSS &amp; Colors</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENERAL & CONTACT -->
+    <section id="tab-general" class="panel">
+      <div class="card">
+        <h2>General &amp; Contact Settings</h2>
+        <div class="grid-2">
+          <div><label>Site Title</label><input type="text" id="siteTitle"></div>
+          <div><label>Business Email</label><input type="email" id="email"></div>
+          <div><label>WhatsApp Number</label><input type="text" id="whatsapp"></div>
+          <div><label>Extra Form Question (optional)</label><input type="text" id="extraQuestion"></div>
+        </div>
+        <div class="grid-2" style="margin-top:8px">
+          <label class="check"><input type="checkbox" id="show_notes"> Show notes field</label>
+          <label class="check"><input type="checkbox" id="show_incoterm"> Show Incoterm field</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="tab-products" class="panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h2 style="margin:0">Product Portfolio</h2>
+          <button class="btn btn-sec" id="addCatBtn">+ Add Category</button>
+        </div>
+        <div id="catList"></div>
+      </div>
+    </section>
+
+    <!-- TRADE ROUTES -->
+    <section id="tab-routes" class="panel">
+      <div class="card">
+        <h2>Trade Routes JSON</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0">Edit origin/destination ports, colors, notes, and enabled flags.</p>
+        <textarea id="routesJson" class="code"></textarea>
+      </div>
+    </section>
+
+    <!-- FULL HTML -->
+    <section id="tab-html" class="panel">
+      <div class="card">
+        <h2>Full <code>index.html</code> Editor</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0">Edit any text, heading, section, link, or footer content on your site. Saving from this tab writes your exact HTML directly to GitHub.</p>
+        <textarea id="htmlEditor" class="code"></textarea>
+      </div>
+    </section>
+
+    <!-- CSS -->
+    <section id="tab-css" class="panel">
+      <div class="card">
+        <h2>Design &amp; CSS Editor (<code>style.css</code>)</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0">Edit colors, typography, spacing, and layout rules directly.</p>
+        <textarea id="cssEditor" class="code"></textarea>
+      </div>
+    </section>
+
+    <!-- RAW CONFIG -->
+    <section id="tab-raw" class="panel">
+      <div class="card">
+        <h2>Raw Config JSON</h2>
+        <textarea id="rawJson" class="code"></textarea>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let repo='',branch='',token='',indexSha='',cssSha='',fullHtml='',cssText='',configObj={},cStart=-1,cEnd=-1,activeTab='overview';
+const titles={overview:'Overview',general:'General & Contact',products:'Products & Categories',routes:'Trade Routes',html:'Full HTML Editor',css:'Design & CSS Editor',raw:'Raw Config JSON'};
+
+$('token').value=localStorage.getItem('ambercrest_gh_token')||'';
+$('repo').value=localStorage.getItem('ambercrest_gh_repo')||'223510266945/amber-crest-site';
+$('branch').value=localStorage.getItem('ambercrest_gh_branch')||'main';
+
+const toast=(el,msg,ok)=>{el.textContent=msg;el.className='toast '+(ok?'ok':'err');};
+const b64Decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64Encode=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i++)r+=String.fromCharCode(b[i]);return btoa(r);};
+
+function findConfigBounds(html){
+  const i=html.indexOf('"siteTitle"');
+  if(i===-1)throw new Error('Could not locate config JSON in index.html');
+  const start=html.lastIndexOf('{',i);
+  let d=0,inStr=false,esc=false;
+  for(let j=start;j<html.length;j++){
+    const c=html[j];
+    if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;}
+    else{if(c==='"')inStr=true;else if(c==='{')d++;else if(c==='}'){d--;if(d===0)return[start,j+1];}}
+  }
+  throw new Error('Unclosed config JSON in index.html');
+}
+
+function switchTab(tab){
+  activeTab=tab;
+  document.querySelectorAll('.nav-btn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tab));
+  $('pageTitle').textContent=titles[tab]||'Workspace';
+}
+document.querySelectorAll('.nav-btn[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>switchTab(b.dataset.jump));
+
+function renderCats(){
+  const list=$('catList');list.innerHTML='';
+  (configObj.categories||[]).forEach((cat,i)=>{
+    const d=document.createElement('div');d.className='cat-box';
+    d.innerHTML=`
+      <div class="cat-head"><strong>Category #${i+1}</strong><button class="btn-del" data-i="${i}">Remove</button></div>
+      <div class="grid-2">
+        <div><label>Name</label><input type="text" data-k="name" data-i="${i}"></div>
+        <div><label>Image Filename</label><input type="text" data-k="image" data-i="${i}"></div>
+      </div>
+      <label>Description</label><textarea data-k="description" data-i="${i}" style="min-height:60px"></textarea>
+      <label class="check"><input type="checkbox" data-k="confirmed" data-i="${i}"> Confirmed product (hides "Illustrative category" badge)</label>`;
+    d.querySelector('[data-k="name"]').value=cat.name||'';
+    d.querySelector('[data-k="image"]').value=cat.image||'';
+    d.querySelector('[data-k="description"]').value=cat.description||'';
+    d.querySelector('[data-k="confirmed"]').checked=!!cat.confirmed;
+    list.appendChild(d);
+  });
+  list.querySelectorAll('input,textarea').forEach(el=>{
+    el.oninput=el.onchange=()=>{
+      configObj.categories[+el.dataset.i][el.dataset.k]=el.type==='checkbox'?el.checked:el.value;
+      syncEditors();
+    };
+  });
+  list.querySelectorAll('.btn-del').forEach(btn=>{
+    btn.onclick=()=>{configObj.categories.splice(+btn.dataset.i,1);renderCats();syncEditors();};
+  });
+  $('statCats').textContent=(configObj.categories||[]).length;
+}
+
+function syncEditors(){
+  $('rawJson').value=JSON.stringify(configObj,null,2);
+  $('routesJson').value=JSON.stringify(configObj.routes||configObj.tradeRoutes||[],null,2);
+  $('statCats').textContent=(configObj.categories||[]).length;
+  $('statRoutes').textContent=(configObj.routes||configObj.tradeRoutes||[]).length;
+}
+
+function fillAll(){
+  $('siteTitle').value=configObj.siteTitle||'';
+  $('email').value=configObj.email||'';
+  $('whatsapp').value=configObj.whatsapp||'';
+  $('extraQuestion').value=configObj.extraQuestion||'';
+  $('show_notes').checked=!!configObj.show_notes;
+  $('show_incoterm').checked=!!configObj.show_incoterm;
+  $('htmlEditor').value=fullHtml;
+  $('cssEditor').value=cssText;
+  renderCats();
+  syncEditors();
+}
+
+['siteTitle','email','whatsapp','extraQuestion'].forEach(k=>$(k).oninput=()=>{configObj[k]=$(k).value;syncEditors();});
+['show_notes','show_incoterm'].forEach(k=>$(k).onchange=()=>{configObj[k]=$(k).checked;syncEditors();});
+$('addCatBtn').onclick=()=>{
+  if(!Array.isArray(configObj.categories))configObj.categories=[];
+  configObj.categories.push({name:'New Category',description:'',image:'goods.jpg',confirmed:true});
+  renderCats();syncEditors();
+};
+$('logoutBtn').onclick=()=>{
+  localStorage.removeItem('ambercrest_gh_token');
+  $('appView').style.display='none';
+  $('loginView').style.display='flex';
+  $('token').value='';
+};
+
+async function ghGet(path){
+  const r=await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,{
+    headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json'}
+  });
+  if(!r.ok)throw new Error(`Could not load ${path} (${r.status})`);
+  return r.json();
+}
+
+async function ghPut(path,contentStr,sha,message){
+  const r=await fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{
+    method:'PUT',
+    headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+    body:JSON.stringify({message,content:b64Encode(contentStr),sha,branch})
+  });
+  if(!r.ok)throw new Error(`Save failed for ${path} (${r.status})`);
+  return r.json();
+}
+
+$('signInBtn').onclick=async()=>{
+  repo=$('repo').value.trim();branch=$('branch').value.trim();token=$('token').value.trim();
+  if(!repo||!token){toast($('loginToast'),'Enter your repository and GitHub Personal Access Token.',false);return;}
+  try{
+    $('signInBtn').disabled=true;
+    const idx=await ghGet('index.html');
+    indexSha=idx.sha;fullHtml=b64Decode(idx.content);
+    [cStart,cEnd]=findConfigBounds(fullHtml);
+    configObj=JSON.parse(fullHtml.slice(cStart,cEnd));
+    try{const css=await ghGet('style.css');cssSha=css.sha;cssText=b64Decode(css.content);}catch(_){cssText='';}
+    localStorage.setItem('ambercrest_gh_token',token);
+    localStorage.setItem('ambercrest_gh_repo',repo);
+    localStorage.setItem('ambercrest_gh_branch',branch);
+    fillAll();
+    $('loginView').style.display='none';
+    $('appView').style.display='block';
+  }catch(e){toast($('loginToast'),e.message,false);}
+  finally{$('signInBtn').disabled=false;}
+};
+
+$('publishBtn').onclick=async()=>{
+  try{
+    $('publishBtn').disabled=true;
+    if(activeTab==='css'){
+      const res=await ghPut('style.css',$('cssEditor').value,cssSha,'Update style.css via admin dashboard');
+      cssSha=res.content.sha;cssText=$('cssEditor').value;
+      toast($('globalToast'),'Saved style.css to GitHub! Cloudflare Pages will rebuild in ~30–60 seconds.',true);
+    }else{
+      let nextHtml=fullHtml;
+      if(activeTab==='html'){
+        nextHtml=$('htmlEditor').value;
+      }else{
+        if(activeTab==='routes'){
+          const parsedRoutes=JSON.parse($('routesJson').value);
+          if(configObj.tradeRoutes!==undefined)configObj.tradeRoutes=parsedRoutes;
+          else configObj.routes=parsedRoutes;
+        }else if(activeTab==='raw'){
+          configObj=JSON.parse($('rawJson').value);
+        }
+        nextHtml=fullHtml.slice(0,cStart)+JSON.stringify(configObj)+fullHtml.slice(cEnd);
+      }
+      const res=await ghPut('index.html',nextHtml,indexSha,'Update site via admin dashboard');
+      indexSha=res.content.sha;fullHtml=nextHtml;
+      [cStart,cEnd]=findConfigBounds(fullHtml);
+      configObj=JSON.parse(fullHtml.slice(cStart,cEnd));
+      fillAll();
+      toast($('globalToast'),'Published to GitHub! Cloudflare Pages will update your live site in ~30–60 seconds.',true);
+    }
+  }catch(e){toast($('globalToast'),e.message,false);}
+  finally{$('publishBtn').disabled=false;}
+};
+</script>
+</body>
+</html>
