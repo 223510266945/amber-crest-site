@@ -497,6 +497,8 @@ $('saveDraftBtn').onclick=()=>{
 
 $('publishBtn').onclick=async()=>{
   try{
+    const autoBtn=$('saveProdBtn')||$('saveRouteBtn')||$('saveContactBtn')||$('applyElBtn')||$('applyJsonBtn');
+    if(autoBtn)autoBtn.click();
     $('publishBtn').disabled=true;
     setStatus('Publishing to GitHub…',true);
     const res=await ghPut('index.html',fullHtml,indexSha,'Update site via visual Website Editor');
