@@ -271,16 +271,17 @@ function loadPreview(){
     const doc=frame.contentDocument;
     if(!doc)return;
     doc.body.addEventListener('click',e=>{
-      const t=e.target;
-      if(['H1','H2','H3','H4','P','SPAN','A','BUTTON','IMG','LI'].includes(t.tagName)){
-        if(t.tagName==='A')e.preventDefault();
-        if(selectedEl)selectedEl.style.outline='';
-        selectedEl=t;
-        t.style.outline='2px dashed #dec18d';
-        mode='element';
-        renderInspector();
-      }
-    },true);
+  const sel='h1,h2,h3,h4,h5,h6,p,span,a,button,img,li,strong,em,b,i,small,label,summary,figcaption,blockquote,div';
+  const t=e.target.closest?e.target.closest(sel):e.target;
+  if(!t||t===doc.body)return;
+  e.preventDefault();
+  e.stopPropagation();
+  if(selectedEl)selectedEl.style.outline='';
+  selectedEl=t;
+  t.style.outline='2px dashed #dec18d';
+  mode='element';
+  renderInspector();
+},true);
   };
 }
 
