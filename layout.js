@@ -25,7 +25,7 @@ const foot=document.querySelector('#links')
 foot.querySelectorAll('a:nth-last-child(n+3)').forEach(n=>n.remove())
 foot.prepend(...navLinks.map(a=>a.cloneNode(true)))
 const faq=originals.get('faq').lastElementChild
-faq.replaceChildren()
+faq.replaceChildren();
 (d.faq||[]).forEach((q,i)=>{const el=create('details',faq);el.dataset.faq=i;create('summary',el,'',q.title);create('p',el,'',q.text)})
 for(const node of originals.values())node.hidden=true
 function custom(kind){
