@@ -257,3 +257,5 @@ footer p,body p{color:#303b46}
 #quote input[aria-invalid=true]{border-color:#ffaf97}
 
 #quote{padding-bottom:64px}
+
+section[id], #process, #journey, .export-journey { scroll-margin-top: 96px; }
