@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],config=JSON.parse($('#config').textContent)
 function add(parent,tag,text=''){let el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
-for(const logo of all('.logo')){const img=add(logo,'img');img.alt='Ambercrest International';img.src=logo.closest('footer')?'/official.png':'/'+config.logo}
+for(const logo of all('.logo')){const img=add(logo,'img');img.alt='Ambercrest International';img.src='/official.png?v=2'}
 $('#links').innerHTML=$('#nav').innerHTML+'<a href="#routes">Trade routes</a><a href="#faq">FAQs</a>'
 for(const [label,value,prefix] of [['Email',config.email,'mailto:'],['WhatsApp',config.whatsapp,'https://wa.me/']]){
  if(value)add($('#contacts'),'a',value).href=prefix+(label==='Email'?value:value.replace(/\D/g,''))
