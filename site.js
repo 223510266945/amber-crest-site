@@ -39,9 +39,9 @@ const stages=[
 ['Sampling and approval','step3','Review a representative sample and record the acceptance criteria.'],
 ['Commercial quotation','step4','Review price, freight basis, packing costs and quotation validity.'],
 ['Order confirmation','step5','Agree on specifications, payment milestones and responsibilities in writing.'],
-['Quality verification','quality','Confirm required inspections or tests against the approved specification.'],
-['Packaging and documentation','step6','Check carton markings, packing lists and destination documents.'],
-['Shipment coordination','sea','Coordinate cargo readiness with the proposed schedule and named port.']]
+['Quality verification','step6','Confirm required inspections or tests against the approved specification.'],
+['Packaging and documentation','step7','Check carton markings, packing lists and destination documents.'],
+['Shipment coordination','step8','Coordinate cargo readiness with the proposed schedule and named port.']]
 function choose(i){
  all('#stages button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  const [name,img,text]=stages[i];$('#stageTitle').textContent=name;$('#stageText').textContent=text;$('#scene').alt=name;$('#scene').src='/'+img+'.jpg'
