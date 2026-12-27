@@ -14,7 +14,7 @@ header{height:100px;position:fixed;inset:0 0 auto;z-index:10;padding:0 5.5vw;bor
 header.solid{background:var(--ink);height:78px}
 .logo{width:clamp(205px,17vw,290px);aspect-ratio:3;position:relative;display:block;margin-left:-1.2vw}
 .logo img{position:absolute;width:100%;height:100%;object-fit:contain;clip-path:inset(0 67% 0 0)}
-.logo img+img{clip-path:inset(0 0 0 33%);filter:brightness(0) invert(1)}
+.logo img+img{display:none}
 nav{gap:clamp(16px,2.25vw,45px)}
 nav a,footer a,footer button,.actions,.btn,#ports{font-size:.925rem}
 nav a{position:relative;padding:9px 0}
