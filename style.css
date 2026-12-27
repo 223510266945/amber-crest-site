@@ -1,7 +1,7 @@
 @font-face{font-family:Caslon;src:url(/serif.ttf);font-display:swap}
 @font-face{font-family:DM;src:url(/sans.ttf);font-display:swap}
 *{box-sizing:border-box}
-:root{--ink:#081525;--gold:#C5AA79;--paper:#F7F4EC;--edge:7vw;scroll-behavior:smooth;scroll-padding-top:78px}
+:root{--ink:#081525;--gold:#C5AA79;--paper:#F7F4EC;--edge:7vw;scroll-behavior:smooth;scroll-padding-top: 76px}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 DM,Arial,sans-serif}
 a,button{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit}
@@ -222,7 +222,7 @@ footer,.tools,fieldset{grid-template-columns:1fr}
 .step{position:static}
 input,textarea,select{font-size:1rem}
 }
-html{scroll-padding-top:90px}
+html{scroll-padding-top: 76px}
 #quote .consent input{margin:0 8px 0 0}
 #quote select{padding:10px}
 #stages button{overflow-wrap:anywhere}
@@ -230,7 +230,7 @@ html{scroll-padding-top:90px}
 @media(max-width:520px){#stages{grid-template-columns:1fr}#stages button{font-size:1.26rem}#gallery article p{min-height:0}}
 header,header.solid{height:70px;padding-inline:3.5vw}
 header .logo{width:203px}
-html{scroll-padding-top:76px}
+html{scroll-padding-top: 76px}
 header .btn{min-height:40px;padding:8px 17px}
 @media(min-width:940px){
 header #menu{display:none}
@@ -258,4 +258,5 @@ footer p,body p{color:#303b46}
 
 #quote{padding-bottom:64px}
 
-section[id], #process, #journey, .export-journey { scroll-margin-top: 64px; }
+
+section[id], #about, #products, #process, #journey, #quality, .export-journey { scroll-margin-top: 76px; }
