@@ -30,7 +30,7 @@ for(const p of config.categories){
  img.loading='lazy';img.src='/'+p.image;img.alt=p.alt||p.name
  if(!p.confirmed)add(a,'small','Illustrative category');add(a,'h3',p.name);add(a,'p',p.description||'');a.id='item-'+config.categories.indexOf(p);add($('#footerProducts'),'a',p.name).href='#'+a.id
  const d=add(a,'details');add(d,'summary','Product details')
- const ul=add(d,'dl');for(const [k,label] of Object.entries({hs:'HS code',origin:'Origin',grade:'Grade',specs:'Specifications',packaging:'Packaging',minimum:'Minimum order',availability:'Availability'})){add(ul,'dt',label);add(ul,'dd',p[k]||'To be confirmed')}
+ const ul=add(d,'dl');for(const [k,label] of Object.entries({hs:'HS code',origin:'Origin',grade:'Grade',specs:'Specifications',packaging:'Packaging',minimum:'Minimum order',availability:'Availability'})){add(ul,'dt',label);add(ul,'dd',p[k]||'On request')}
  const b=add(a,'button','Request a Quote');b.className='line';b.onclick=()=>prefill('product',p.name)
 }
 const stages=[

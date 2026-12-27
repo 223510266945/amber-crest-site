@@ -255,3 +255,5 @@ footer p,body p{color:#303b46}
 #quote input,#quote textarea{border-color:#99a4ae}
 #quote input::placeholder{color:#c5ccd5}
 #quote input[aria-invalid=true]{border-color:#ffaf97}
+
+#quote{padding-bottom:64px}
