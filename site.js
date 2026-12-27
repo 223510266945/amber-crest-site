@@ -34,13 +34,13 @@ for(const p of config.categories){
  const b=add(a,'button','Request a Quote');b.className='line';b.onclick=()=>prefill('product',p.name)
 }
 const stages=[
-['Buyer enquiry','stage0','Define the product, volume, destination and delivery window.'],
-['Supplier sourcing','stage1','Compare potential Indian suppliers against the buying brief.'],
-['Sampling and approval','stage2','Review a representative sample and record the acceptance criteria.'],
-['Commercial quotation','stage3','Review price, freight basis, packing costs and quotation validity.'],
-['Order confirmation','stage4','Agree on specifications, payment milestones and responsibilities in writing.'],
+['Buyer enquiry','step1','Define the product, volume, destination and delivery window.'],
+['Supplier sourcing','step2','Compare potential Indian suppliers against the buying brief.'],
+['Sampling and approval','step3','Review a representative sample and record the acceptance criteria.'],
+['Commercial quotation','step4','Review price, freight basis, packing costs and quotation validity.'],
+['Order confirmation','step5','Agree on specifications, payment milestones and responsibilities in writing.'],
 ['Quality verification','quality','Confirm required inspections or tests against the approved specification.'],
-['Packaging and documentation','stage5','Check carton markings, packing lists and destination documents.'],
+['Packaging and documentation','step6','Check carton markings, packing lists and destination documents.'],
 ['Shipment coordination','sea','Coordinate cargo readiness with the proposed schedule and named port.']]
 function choose(i){
  all('#stages button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
