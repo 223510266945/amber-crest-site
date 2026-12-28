@@ -127,58 +127,58 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
     if (!defs) defs = el('defs', {}, svgEl);
     if (defs.querySelector('#vessel-wake-grad')) return;
     const g = el('linearGradient', { id: 'vessel-wake-grad', x1: '100%', y1: '0%', x2: '0%', y2: '0%' }, defs);
-    el('stop', { offset: '0%', 'stop-color': '#f5d076', 'stop-opacity': '0.50' }, g);
+    el('stop', { offset: '0%', 'stop-color': '#f5d076', 'stop-opacity': '0.75' }, g);
     el('stop', { offset: '100%', 'stop-color': '#f5d076', 'stop-opacity': '0' }, g);
     const f = el('filter', { id: 'vessel-glow', x: '-80%', y: '-80%', width: '260%', height: '260%' }, defs);
-    el('feGaussianBlur', { stdDeviation: '1.2', result: 'b' }, f);
+    el('feGaussianBlur', { stdDeviation: '1.6', result: 'b' }, f);
     const m = el('feMerge', {}, f);
     el('feMergeNode', { in: 'b' }, m);
     el('feMergeNode', { in: 'SourceGraphic' }, m);
   }
   function drawTelemetryVessel(parent, scale) {
     const s = el('g', { transform: `scale(${scale})` }, parent);
-    // Short fading gradient wake ribbon
+    // Clean fading gradient wake ribbon
     el('line', {
-      x1: -20, y1: 0, x2: -4, y2: 0,
+      x1: -28, y1: 0, x2: -4, y2: 0,
       stroke: 'url(#vessel-wake-grad)',
-      'stroke-width': '1.0',
+      'stroke-width': '1.35',
       'stroke-linecap': 'round'
     }, s);
-    // Compact pulsing radar ring
+    // Crisp pulsing radar ring
     const ring = el('circle', {
-      cx: 0, cy: 0, r: 3.5,
+      cx: 0, cy: 0, r: 5.0,
       fill: 'none',
       stroke: '#f5d076',
-      'stroke-width': '0.6',
-      opacity: '0.4'
+      'stroke-width': '0.8',
+      opacity: '0.55'
     }, s);
-    el('animate', { attributeName: 'r', values: '2.8;7.5', dur: '2.8s', repeatCount: 'indefinite' }, ring);
-    el('animate', { attributeName: 'opacity', values: '0.5;0', dur: '2.8s', repeatCount: 'indefinite' }, ring);
+    el('animate', { attributeName: 'r', values: '3.5;11', dur: '2.8s', repeatCount: 'indefinite' }, ring);
+    el('animate', { attributeName: 'opacity', values: '0.65;0', dur: '2.8s', repeatCount: 'indefinite' }, ring);
     // Sleek minimal champagne-gold vessel silhouette
     el('path', {
-      d: 'M 7.0 0 L 2.2 -2.0 L -6.0 -2.0 L -4.6 0 L -6.0 2.0 L 2.2 2.0 Z',
+      d: 'M 8.5 0 L 2.8 -2.6 L -7.0 -2.6 L -5.2 0 L -7.0 2.6 L 2.8 2.6 Z',
       fill: '#f5d076',
       filter: 'url(#vessel-glow)'
     }, s);
     // Crisp pinpoint bridge light
-    el('circle', { cx: 1.3, cy: 0, r: 0.9, fill: '#ffffff' }, s);
+    el('circle', { cx: 1.8, cy: 0, r: 1.15, fill: '#ffffff' }, s);
   }
   function mount() {
     const svgEl = document.querySelector('svg#map, #routes svg');
     if (!svgEl || svgEl.querySelector('.ambient-ships')) return;
     ensureDefs(svgEl);
-    const layer = el('g', { class: 'ambient-ships', 'pointer-events': 'none', opacity: '0.9' }, svgEl);
+    const layer = el('g', { class: 'ambient-ships', 'pointer-events': 'none', opacity: '0.96' }, svgEl);
     const lanes = [
       // Mid-Indian Ocean
-      { d: 'M 665 322 Q 715 342 758 324 Q 718 302 665 322', dur: '34s', scale: 0.68 },
+      { d: 'M 665 322 Q 715 342 758 324 Q 718 302 665 322', dur: '34s', scale: 1.48 },
       // South-East Indian Ocean
-      { d: 'M 690 382 Q 750 404 796 382 Q 748 360 690 382', dur: '40s', scale: 0.62 },
+      { d: 'M 690 382 Q 750 404 796 382 Q 748 360 690 382', dur: '40s', scale: 1.38 },
       // South Atlantic
-      { d: 'M 435 345 Q 478 395 458 430 Q 418 392 435 345', dur: '42s', scale: 0.70 },
+      { d: 'M 435 345 Q 478 395 458 430 Q 418 392 435 345', dur: '42s', scale: 1.52 },
       // North Atlantic
-      { d: 'M 335 205 Q 382 188 415 215 Q 375 232 335 205', dur: '36s', scale: 0.62 },
+      { d: 'M 335 205 Q 382 188 415 215 Q 375 232 335 205', dur: '36s', scale: 1.36 },
       // Southern / Tasman Ocean
-      { d: 'M 815 442 Q 868 458 912 438 Q 865 422 815 442', dur: '44s', scale: 0.64 }
+      { d: 'M 815 442 Q 868 458 912 438 Q 865 422 815 442', dur: '44s', scale: 1.40 }
     ];
     lanes.forEach(lane => {
       const g = el('g', {}, layer);
