@@ -82,7 +82,7 @@ article .line{font-size:.94rem}
 #map{width:100%;max-width:1200px;margin:26px auto;display:block}
 #map g g{cursor:pointer;color:#eed2a0;opacity:.65}
 #map g g.active{opacity:1;color:#ffda8f}
-.active path{stroke-dasharray:8 5;animation:travel 16s linear infinite;stroke-width:3}
+.active path{stroke-dasharray:8 5 !important;animation:travel 10s linear infinite !important;stroke-width:3}
 @keyframes travel{to{stroke-dashoffset:-260}}
 #ports{gap:12px;flex-wrap:wrap}
 #ports button{padding:10px 20px;border:1px solid #ffffff4d}
@@ -260,3 +260,6 @@ footer p,body p{color:#303b46}
 
 
 section[id], #about, #products, #process, #journey, #quality, .export-journey { scroll-margin-top: 76px; }
+
+.tradeMap #lines g path{stroke-dasharray:7 6;animation:travel 18s linear infinite;}
+.tradeMap #lines g[opacity="0.6"] path{animation-duration:28s;opacity:.75;}
