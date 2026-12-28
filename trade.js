@@ -123,9 +123,9 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
     return n;
   };
   function mount(){
-    const svgEl = document.querySelector('#routes svg, .tradeMap svg');
+    const svgEl = document.querySelector('svg#map, #routes svg');
     if(!svgEl || svgEl.querySelector('.ambient-ships')) return;
-    const layer = el('g', {class:'ambient-ships', 'pointer-events':'none', opacity:'0.85'}, svgEl);
+    const layer = el('g', {class:'ambient-ships', 'pointer-events':'none', opacity:'0.92'}, svgEl);
     const lanes = [
       {d:'M 655 268 Q 705 292 752 276 Q 710 250 655 268', dur:'28s'},
       {d:'M 760 315 Q 815 348 860 326 Q 812 296 760 315', dur:'34s'},
@@ -139,8 +139,8 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
         d:'M 11 0 L -8 -4.2 L -6 -1.5 L -11 -1.5 L -9.5 0 L -11 1.5 L -6 1.5 L -8 4.2 Z',
         fill:'#f4dfb6',
         stroke:'#081525',
-        'stroke-width':'0.6',
-        transform: idx % 2 === 0 ? 'scale(1.15)' : 'scale(0.95)'
+        'stroke-width':'0.7',
+        transform: idx % 2 === 0 ? 'scale(1.25)' : 'scale(1.0)'
       }, g);
       el('animateMotion', {
         path: lane.d,
@@ -152,7 +152,6 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
   }
   const host = document.getElementById('routes') || document.body;
   new MutationObserver(() => mount()).observe(host, {childList:true, subtree:true});
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
-  else mount();
-  setTimeout(mount, 400);
+  setTimeout(mount, 200);
+  setTimeout(mount, 900);
 })();
