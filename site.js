@@ -49,10 +49,11 @@ function choose(i){
 stages.forEach(([name],i)=>{let b=add($('#stages'),'button',name);let n=document.createElement('span');n.textContent='0'+(i+1);b.prepend(n);b.onclick=()=>choose(i)})
 choose(0)
 const routes=[
- ['Australia',993,357,'Q930 225 993 357','Mumbai, India to Sydney, Australia. Confirm the discharge terminal and whether inland transport is needed.'],
- ['Jebel Ali',705,180,'Q724 151 705 180','United Arab Emirates','Specify the consignee’s labelling and packing requirements.'],
- ['Canada',852,251,'Q801 277 852 251','Canada','Indicate whether the cargo is for local delivery or onward transit.'],
- ['USA',165,220,'Q460 135 165 220','Mumbai, India to Los Angeles, USA. Include any material or packaging restrictions in the brief.']]
+  ['Canada',215,175,'Q460 120 215 175','Canada','Indicate whether the cargo is for local delivery or onward transit.'],
+  ['United Arab Emirates',705,180,'Q724 151 705 180','United Arab Emirates','Specify the consignee\'s labelling and packing requirements.'],
+  ['USA',165,220,'Q460 135 165 220','USA','Include any material or packaging restrictions in the brief.'],
+  ['Australia',993,357,'Q930 225 993 357','Australia','Confirm the discharge terminal and whether inland transport is needed.']
+]
 function selectRoute(i){
  all('#ports button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  all('#lines g').forEach((g,j)=>g.classList.toggle('active',i===j))
