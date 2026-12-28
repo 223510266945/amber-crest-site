@@ -115,30 +115,32 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
 
 // AMBIENT_SEA_SHIPS
 (function addAmbientShips(){
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(ns, tag);
+    for(const [k,v] of Object.entries(attrs||{})) n.setAttribute(k, String(v));
+    if(parent) parent.appendChild(n);
+    return n;
+  };
   function mount(){
     const svgEl = document.querySelector('#routes svg, .tradeMap svg');
     if(!svgEl || svgEl.querySelector('.ambient-ships')) return;
-    const ns = 'http://www.w3.org/2000/svg';
-    const el = (tag, attrs, parent) => {
-      const n = document.createElementNS(ns, tag);
-      for(const [k,v] of Object.entries(attrs||{})) n.setAttribute(k, String(v));
-      if(parent) parent.appendChild(n);
-      return n;
-    };
-    const layer = el('g', {class:'ambient-ships', 'pointer-events':'none', opacity:'0.68'}, svgEl);
+    const layer = el('g', {class:'ambient-ships', 'pointer-events':'none', opacity:'0.85'}, svgEl);
     const lanes = [
-      {d:'M 655 268 Q 705 292 752 276 Q 710 250 655 268', dur:'34s'},
-      {d:'M 760 315 Q 815 348 860 326 Q 812 296 760 315', dur:'42s'},
-      {d:'M 530 295 Q 575 345 552 392 Q 515 340 530 295', dur:'48s'},
-      {d:'M 390 255 Q 445 235 478 272 Q 425 295 390 255', dur:'39s'},
-      {d:'M 865 385 Q 920 405 955 372 Q 905 352 865 385', dur:'46s'}
+      {d:'M 655 268 Q 705 292 752 276 Q 710 250 655 268', dur:'28s'},
+      {d:'M 760 315 Q 815 348 860 326 Q 812 296 760 315', dur:'34s'},
+      {d:'M 530 295 Q 575 345 552 392 Q 515 340 530 295', dur:'38s'},
+      {d:'M 390 255 Q 445 235 478 272 Q 425 295 390 255', dur:'32s'},
+      {d:'M 865 385 Q 920 405 955 372 Q 905 352 865 385', dur:'36s'}
     ];
     lanes.forEach((lane, idx) => {
       const g = el('g', {}, layer);
       el('path', {
-        d:'M 9 0 L -7 -3.4 L -5.2 -1.2 L -9.5 -1.2 L -8.2 0 L -9.5 1.2 L -5.2 1.2 L -7 3.4 Z',
-        fill:'#dec18d',
-        transform: idx % 2 === 0 ? 'scale(0.95)' : 'scale(0.8)'
+        d:'M 11 0 L -8 -4.2 L -6 -1.5 L -11 -1.5 L -9.5 0 L -11 1.5 L -6 1.5 L -8 4.2 Z',
+        fill:'#f4dfb6',
+        stroke:'#081525',
+        'stroke-width':'0.6',
+        transform: idx % 2 === 0 ? 'scale(1.15)' : 'scale(0.95)'
       }, g);
       el('animateMotion', {
         path: lane.d,
@@ -148,11 +150,9 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
       }, g);
     });
   }
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', () => setTimeout(mount, 250));
-  } else {
-    setTimeout(mount, 250);
-  }
-  const ports = document.getElementById('ports');
-  if(ports) ports.addEventListener('click', () => setTimeout(mount, 120));
+  const host = document.getElementById('routes') || document.body;
+  new MutationObserver(() => mount()).observe(host, {childList:true, subtree:true});
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+  setTimeout(mount, 400);
 })();
