@@ -263,3 +263,56 @@ section[id], #about, #products, #process, #journey, #quality, .export-journey { 
 
 .tradeMap #lines g path{stroke-dasharray:7 6;animation:travel 18s linear infinite;}
 .tradeMap #lines g[opacity="0.6"] path{animation-duration:28s;opacity:.75;}
+
+/* AMBERCREST_MAP_POLISH */
+#routes {
+  position: relative;
+  background: radial-gradient(circle at 50% 42%, rgba(28, 52, 86, 0.45) 0%, rgba(8, 21, 37, 0) 68%);
+}
+#routes .tradeMap {
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.35));
+}
+#routes #ports {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+#routes #ports button {
+  appearance: none;
+  border: 1px solid rgba(222, 193, 141, 0.32);
+  background: rgba(8, 21, 37, 0.62);
+  color: rgba(247, 244, 236, 0.88);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+#routes #ports button:hover {
+  border-color: rgba(222, 193, 141, 0.78);
+  background: rgba(222, 193, 141, 0.14);
+  color: #fff;
+  transform: translateY(-1px);
+}
+#routes #ports button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #e7cfa0 0%, #c5a263 100%);
+  color: #081525;
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(197, 162, 99, 0.32);
+}
+#routes #routeText {
+  max-width: 680px;
+  margin: 14px auto 0;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(247, 244, 236, 0.82);
+  letter-spacing: 0.01em;
+}

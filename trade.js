@@ -9,8 +9,12 @@ const point=p=>[(180+p.lon)*3,(85-p.lat)*3].map(v=>+v.toFixed(4))
 function curves(a,b,curve=40){
   const [x,y]=point(a),[u,v]=point(b);
   const dx=u-x,dy=v-y,dist=Math.hypot(dx,dy);
-  const lift=Math.min(90,dist*Math.min(0.18,Math.abs(curve)*0.0045));
-  const cx=(x+u)/2,cy=Math.max(12,Math.min(438,(y+v)/2-lift));
+  // Subtle per-destination arc lift so Canada and USA separate cleanly
+  const code=(b.code||'').toUpperCase();
+  const bias=code==='CAVVR'?1.35:code==='USLAX'?0.72:code==='AEJEA'?0.9:1.1;
+  const lift=Math.min(115,dist*0.16*bias);
+  const cx=(x+u)/2;
+  const cy=Math.max(16,Math.min(434,(y+v)/2-lift));
   return [`M ${x.toFixed(2)} ${y.toFixed(2)} Q ${cx.toFixed(2)} ${cy.toFixed(2)} ${u.toFixed(2)} ${v.toFixed(2)}`];
 }
 let selected=-1,allRoutes=[]
@@ -51,7 +55,7 @@ function draw(routes,idx=selected){
  b.title=r.from.name+' to '+r.to.name;b.dataset.route=i;b.setAttribute('aria-pressed',i===selected);b.onclick=()=>{draw(routes,i);part('ports').querySelector('[data-route="'+i+'"]')?.focus({preventScroll:true})};ports.append(b)
  }
  for(const i of [...active.filter(j=>j!==selected),selected]){
- const r=routes[i],on=i===selected,g=svg(lines,'g',{'data-route':i,opacity:on?1:.6})
+ const r=routes[i],on=i===selected,g=svg(lines,'g',{'data-route':i,opacity:on?1:.28})
  g.onclick=()=>draw(routes,i)
  svg(g,'title',{},r.from.name+' to '+r.to.name)
  const anim=true
