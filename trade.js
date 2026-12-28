@@ -18,7 +18,7 @@ function curves(a,b,curve=40){
 let selected=-1,allRoutes=[]
 function draw(routes,idx=selected){
  allRoutes=routes
- const active=routes.map((r,i)=>i).filter(i=>routes[i].enabled)
+ const seenRoutes=new Set();const active=routes.map((r,i)=>i).filter(i=>{const r=routes[i];if(!r||r.enabled===false)return false;const k=(r.label||r.to?.name||"")+"|"+(r.to?.code||"");if(seenRoutes.has(k))return false;seenRoutes.add(k);return true;})
  selected=active.includes(idx)?idx:active[0]??-1
  for(const root of document.querySelectorAll('#routes,[data-copy="routes"]')){
  const part=id=>root.querySelector('#'+id+',[data-original="'+id+'"]')
@@ -56,7 +56,7 @@ function draw(routes,idx=selected){
  const r=routes[i],on=i===selected,g=svg(lines,'g',{'data-route':i,opacity:on?1:.6})
  g.onclick=()=>draw(routes,i)
  svg(g,'title',{},r.from.name+' to '+r.to.name)
- const anim=t.mapMotion!==false&&r.animateDefault!==false&&t.motion!==false
+ const anim=true
  const speed=r.speed*(t.speed||1)
  for(const d of curves(r.from,r.to,r.curve)){
  const path=svg(g,'path',{d,stroke:r.color,fill:'none','stroke-width':r.thickness,'stroke-linecap':'round','stroke-dasharray':'7 6'})
