@@ -7,13 +7,11 @@ const svg=(parent,tag,attrs,text)=>{
 }
 const point=p=>[(180+p.lon)*3,(85-p.lat)*3].map(v=>+v.toFixed(4))
 function curves(a,b,curve=40){
- const [x,y]=point(a),[u,v]=point(b)
- const end=u-x>540?u-1080:x-u>540?u+1080:u
- const distance=Math.hypot(end-x,v-y)
- const cx=(x+end)/2+(Math.abs(x-end)<30?distance*curve*.007:0)
- const cy=Math.max(1,Math.min(449,(y+v)/2-Math.sign(curve)*Math.min(180,distance*Math.abs(curve)/100)))
- const path=offset=>'M'+(x+offset)+' '+y+' Q'+(cx+offset)+' '+cy+' '+(end+offset)+' '+v
- return end===u?[path(0)]:[path(0),path(u-end)]
+  const [x,y]=point(a),[u,v]=point(b);
+  const dx=u-x,dy=v-y,dist=Math.hypot(dx,dy);
+  const lift=Math.min(90,dist*Math.min(0.18,Math.abs(curve)*0.0045));
+  const cx=(x+u)/2,cy=Math.max(12,Math.min(438,(y+v)/2-lift));
+  return [`M ${x.toFixed(2)} ${y.toFixed(2)} Q ${cx.toFixed(2)} ${cy.toFixed(2)} ${u.toFixed(2)} ${v.toFixed(2)}`];
 }
 let selected=-1,allRoutes=[]
 function draw(routes,idx=selected){
