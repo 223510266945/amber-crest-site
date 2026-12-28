@@ -122,26 +122,85 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
     if (parent) parent.appendChild(n);
     return n;
   };
+  function drawContainerShip(parent, scale) {
+    const s = el('g', { transform: `scale(${scale})` }, parent);
+    // Subtle wake trail behind stern
+    el('path', {
+      d: 'M -17 -2.5 L -28 -6 M -17 2.5 L -28 6',
+      stroke: 'rgba(244,223,182,0.32)',
+      'stroke-width': '0.9',
+      'stroke-linecap': 'round',
+      fill: 'none'
+    }, s);
+    // Outer hull (pointed bow facing +X, rounded stern at -X)
+    el('path', {
+      d: 'M 20 0 Q 15 -5.8 7 -6 L -15 -5.6 Q -18 -5.4 -18.5 0 Q -18 5.4 -15 5.6 L 7 6 Q 15 5.8 20 0 Z',
+      fill: '#b8422b',
+      stroke: '#081525',
+      'stroke-width': '0.7'
+    }, s);
+    // Inner dark deck
+    el('path', {
+      d: 'M 17 0 Q 13 -4.2 6 -4.5 L -14 -4.2 L -14 4.2 L 6 4.5 Q 13 4.2 17 0 Z',
+      fill: '#1e2f44'
+    }, s);
+    // Container stacks (top-down grid)
+    const cols = [
+      { x: -7.5, c: ['#d9a441', '#2c6fb8', '#c84b31'] },
+      { x: -2.2, c: ['#2c6fb8', '#e8d5b5', '#d9a441'] },
+      { x:  3.1, c: ['#c84b31', '#2c6fb8', '#d9a441'] },
+      { x:  8.4, c: ['#2f855a', '#c84b31', '#2c6fb8'] }
+    ];
+    cols.forEach(col => {
+      col.c.forEach((fill, row) => {
+        el('rect', {
+          x: col.x,
+          y: -3.6 + row * 2.55,
+          width: 4.6,
+          height: 2.1,
+          rx: 0.25,
+          fill,
+          stroke: '#081525',
+          'stroke-width': '0.35'
+        }, s);
+      });
+    });
+    // White bridge / superstructure at stern
+    el('rect', {
+      x: -14.8,
+      y: -3.8,
+      width: 5.2,
+      height: 7.6,
+      rx: 0.7,
+      fill: '#f1f5f9',
+      stroke: '#081525',
+      'stroke-width': '0.5'
+    }, s);
+    el('rect', {
+      x: -13.6,
+      y: -2.6,
+      width: 2.1,
+      height: 5.2,
+      rx: 0.3,
+      fill: '#334155'
+    }, s);
+    // Bow tip detail
+    el('circle', { cx: 15.2, cy: 0, r: 1.0, fill: '#f4dfb6', opacity: '0.85' }, s);
+  }
   function mount() {
     const svgEl = document.querySelector('svg#map, #routes svg');
     if (!svgEl || svgEl.querySelector('.ambient-ships')) return;
-    const layer = el('g', { class: 'ambient-ships', 'pointer-events': 'none', opacity: '0.92' }, svgEl);
+    const layer = el('g', { class: 'ambient-ships', 'pointer-events': 'none', opacity: '0.96' }, svgEl);
     const lanes = [
-      { d: 'M 655 268 Q 705 292 752 276 Q 710 250 655 268', dur: '28s' },
-      { d: 'M 760 315 Q 815 348 860 326 Q 812 296 760 315', dur: '34s' },
-      { d: 'M 530 295 Q 575 345 552 392 Q 515 340 530 295', dur: '38s' },
-      { d: 'M 390 255 Q 445 235 478 272 Q 425 295 390 255', dur: '32s' },
-      { d: 'M 865 385 Q 920 405 955 372 Q 905 352 865 385', dur: '36s' }
+      { d: 'M 655 268 Q 705 292 752 276 Q 710 250 655 268', dur: '34s', scale: 0.85 },
+      { d: 'M 760 315 Q 815 348 860 326 Q 812 296 760 315', dur: '40s', scale: 0.78 },
+      { d: 'M 530 295 Q 575 345 552 392 Q 515 340 530 295', dur: '44s', scale: 0.82 },
+      { d: 'M 390 255 Q 445 235 478 272 Q 425 295 390 255', dur: '38s', scale: 0.75 },
+      { d: 'M 865 385 Q 920 405 955 372 Q 905 352 865 385', dur: '42s', scale: 0.80 }
     ];
-    lanes.forEach((lane, idx) => {
+    lanes.forEach(lane => {
       const g = el('g', {}, layer);
-      el('path', {
-        d: 'M 11 0 L -8 -4.2 L -6 -1.5 L -11 -1.5 L -9.5 0 L -11 1.5 L -6 1.5 L -8 4.2 Z',
-        fill: '#f4dfb6',
-        stroke: '#081525',
-        'stroke-width': '0.7',
-        transform: idx % 2 === 0 ? 'scale(1.25)' : 'scale(1.0)'
-      }, g);
+      drawContainerShip(g, lane.scale);
       el('animateMotion', {
         path: lane.d,
         dur: lane.dur,
