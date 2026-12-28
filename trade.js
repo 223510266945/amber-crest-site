@@ -114,7 +114,7 @@ window.applyPhoto=(n,e)=>{
 matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySelectorAll('img,video').forEach(n=>{if(n._placement)applyPhoto(n,n._placement)}))
 
 // AMBIENT_SEA_SHIPS
-(function addAmbientShips(){
+;(function addAmbientShips(){
   const ns = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs, parent) => {
     const n = document.createElementNS(ns, tag);
