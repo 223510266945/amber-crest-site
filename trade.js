@@ -112,7 +112,6 @@ window.applyPhoto=(n,e)=>{
 }
 
 matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySelectorAll('img,video').forEach(n=>{if(n._placement)applyPhoto(n,n._placement)}))
-
 // AMBIENT_SEA_SHIPS
 ;(function addAmbientShips(){
   const ns = 'http://www.w3.org/2000/svg';
@@ -210,11 +209,16 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
     ensureGlow(svgEl);
     const layer = el('g', { class: 'ambient-ships', 'pointer-events': 'none', opacity: '1' }, svgEl);
     const lanes = [
-      { d: 'M 655 268 Q 705 292 752 276 Q 710 250 655 268', dur: '34s', scale: 1.15 },
-      { d: 'M 760 315 Q 815 348 860 326 Q 812 296 760 315', dur: '40s', scale: 1.05 },
-      { d: 'M 530 295 Q 575 345 552 392 Q 515 340 530 295', dur: '44s', scale: 1.12 },
-      { d: 'M 390 255 Q 445 235 478 272 Q 425 295 390 255', dur: '38s', scale: 1.02 },
-      { d: 'M 865 385 Q 920 405 955 372 Q 905 352 865 385', dur: '42s', scale: 1.08 }
+      // Mid-Indian Ocean (south of India, well clear of Sri Lanka & Africa)
+      { d: 'M 665 322 Q 715 342 758 324 Q 718 302 665 322', dur: '34s', scale: 0.92 },
+      // South-East Indian Ocean (between Madagascar and Western Australia)
+      { d: 'M 690 382 Q 750 404 796 382 Q 748 360 690 382', dur: '40s', scale: 0.90 },
+      // South Atlantic (wide open ocean between South America and Africa)
+      { d: 'M 435 345 Q 478 395 458 430 Q 418 392 435 345', dur: '42s', scale: 0.94 },
+      // North Atlantic (open water between US East Coast and Europe/Africa)
+      { d: 'M 335 205 Q 382 188 415 215 Q 375 232 335 205', dur: '36s', scale: 0.88 },
+      // Southern / Tasman Ocean (south-west/south of Australia, well off coast)
+      { d: 'M 815 442 Q 868 458 912 438 Q 865 422 815 442', dur: '44s', scale: 0.90 }
     ];
     lanes.forEach(lane => {
       const g = el('g', {}, layer);
