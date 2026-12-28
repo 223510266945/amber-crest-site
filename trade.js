@@ -122,81 +122,99 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
     if (parent) parent.appendChild(n);
     return n;
   };
+  function ensureGlow(svgEl) {
+    let defs = svgEl.querySelector('defs');
+    if (!defs) defs = el('defs', {}, svgEl);
+    if (defs.querySelector('#ship-glow')) return;
+    const f = el('filter', { id: 'ship-glow', x: '-60%', y: '-60%', width: '220%', height: '220%' }, defs);
+    el('feDropShadow', {
+      dx: 0, dy: 0, stdDeviation: 2.3,
+      'flood-color': '#f5d076', 'flood-opacity': '0.55'
+    }, f);
+  }
   function drawContainerShip(parent, scale) {
-    const s = el('g', { transform: `scale(${scale})` }, parent);
-    // Subtle wake trail behind stern
+    const s = el('g', { transform: `scale(${scale})`, filter: 'url(#ship-glow)' }, parent);
+    // Crisp white & champagne V-wake
     el('path', {
-      d: 'M -17 -2.5 L -28 -6 M -17 2.5 L -28 6',
-      stroke: 'rgba(244,223,182,0.32)',
-      'stroke-width': '0.9',
+      d: 'M -17 -2.6 L -34 -8 M -17 2.6 L -34 8',
+      stroke: 'rgba(255,255,255,0.65)',
+      'stroke-width': '1.25',
       'stroke-linecap': 'round',
       fill: 'none'
     }, s);
-    // Outer hull (pointed bow facing +X, rounded stern at -X)
     el('path', {
-      d: 'M 20 0 Q 15 -5.8 7 -6 L -15 -5.6 Q -18 -5.4 -18.5 0 Q -18 5.4 -15 5.6 L 7 6 Q 15 5.8 20 0 Z',
-      fill: '#b8422b',
-      stroke: '#081525',
-      'stroke-width': '0.7'
+      d: 'M -18 0 L -29 0',
+      stroke: 'rgba(245,208,118,0.5)',
+      'stroke-width': '1.0',
+      'stroke-linecap': 'round',
+      fill: 'none'
     }, s);
-    // Inner dark deck
+    // Royal-gold hull with crisp white bevel rim
     el('path', {
-      d: 'M 17 0 Q 13 -4.2 6 -4.5 L -14 -4.2 L -14 4.2 L 6 4.5 Q 13 4.2 17 0 Z',
-      fill: '#1e2f44'
+      d: 'M 21 0 Q 15.5 -6.2 7 -6.4 L -15 -6 Q -18.5 -5.6 -19 0 Q -18.5 5.6 -15 6 L 7 6.4 Q 15.5 6.2 21 0 Z',
+      fill: '#d4a348',
+      stroke: '#ffffff',
+      'stroke-width': '0.95'
     }, s);
-    // Container stacks (top-down grid)
+    // Deep royal-navy inner deck
+    el('path', {
+      d: 'M 17.5 0 Q 13 -4.5 6 -4.8 L -14 -4.4 L -14 4.4 L 6 4.8 Q 13 4.5 17.5 0 Z',
+      fill: '#0b192c'
+    }, s);
+    // Royal-gold, champagne & crisp-white container stacks
     const cols = [
-      { x: -7.5, c: ['#d9a441', '#2c6fb8', '#c84b31'] },
-      { x: -2.2, c: ['#2c6fb8', '#e8d5b5', '#d9a441'] },
-      { x:  3.1, c: ['#c84b31', '#2c6fb8', '#d9a441'] },
-      { x:  8.4, c: ['#2f855a', '#c84b31', '#2c6fb8'] }
+      { x: -7.6, c: ['#f5d076', '#ffffff', '#c89738'] },
+      { x: -2.2, c: ['#ffffff', '#e2b454', '#f8f4ea'] },
+      { x:  3.2, c: ['#e2b454', '#f5d076', '#ffffff'] },
+      { x:  8.6, c: ['#ffffff', '#c89738', '#f5d076'] }
     ];
     cols.forEach(col => {
       col.c.forEach((fill, row) => {
         el('rect', {
           x: col.x,
-          y: -3.6 + row * 2.55,
-          width: 4.6,
-          height: 2.1,
-          rx: 0.25,
+          y: -3.9 + row * 2.75,
+          width: 4.8,
+          height: 2.25,
+          rx: 0.3,
           fill,
           stroke: '#081525',
-          'stroke-width': '0.35'
+          'stroke-width': '0.4'
         }, s);
       });
     });
-    // White bridge / superstructure at stern
+    // Crisp white bridge / superstructure at stern
     el('rect', {
-      x: -14.8,
-      y: -3.8,
-      width: 5.2,
-      height: 7.6,
-      rx: 0.7,
-      fill: '#f1f5f9',
-      stroke: '#081525',
-      'stroke-width': '0.5'
+      x: -15.2,
+      y: -4.1,
+      width: 5.4,
+      height: 8.2,
+      rx: 0.8,
+      fill: '#ffffff',
+      stroke: '#0b192c',
+      'stroke-width': '0.55'
     }, s);
     el('rect', {
-      x: -13.6,
-      y: -2.6,
-      width: 2.1,
-      height: 5.2,
+      x: -13.9,
+      y: -2.7,
+      width: 2.2,
+      height: 5.4,
       rx: 0.3,
-      fill: '#334155'
+      fill: '#13294b'
     }, s);
-    // Bow tip detail
-    el('circle', { cx: 15.2, cy: 0, r: 1.0, fill: '#f4dfb6', opacity: '0.85' }, s);
+    // Glowing gold bow crest accent
+    el('circle', { cx: 16, cy: 0, r: 1.4, fill: '#fff8db' }, s);
   }
   function mount() {
     const svgEl = document.querySelector('svg#map, #routes svg');
     if (!svgEl || svgEl.querySelector('.ambient-ships')) return;
-    const layer = el('g', { class: 'ambient-ships', 'pointer-events': 'none', opacity: '0.96' }, svgEl);
+    ensureGlow(svgEl);
+    const layer = el('g', { class: 'ambient-ships', 'pointer-events': 'none', opacity: '1' }, svgEl);
     const lanes = [
-      { d: 'M 655 268 Q 705 292 752 276 Q 710 250 655 268', dur: '34s', scale: 0.85 },
-      { d: 'M 760 315 Q 815 348 860 326 Q 812 296 760 315', dur: '40s', scale: 0.78 },
-      { d: 'M 530 295 Q 575 345 552 392 Q 515 340 530 295', dur: '44s', scale: 0.82 },
-      { d: 'M 390 255 Q 445 235 478 272 Q 425 295 390 255', dur: '38s', scale: 0.75 },
-      { d: 'M 865 385 Q 920 405 955 372 Q 905 352 865 385', dur: '42s', scale: 0.80 }
+      { d: 'M 655 268 Q 705 292 752 276 Q 710 250 655 268', dur: '34s', scale: 1.15 },
+      { d: 'M 760 315 Q 815 348 860 326 Q 812 296 760 315', dur: '40s', scale: 1.05 },
+      { d: 'M 530 295 Q 575 345 552 392 Q 515 340 530 295', dur: '44s', scale: 1.12 },
+      { d: 'M 390 255 Q 445 235 478 272 Q 425 295 390 255', dur: '38s', scale: 1.02 },
+      { d: 'M 865 385 Q 920 405 955 372 Q 905 352 865 385', dur: '42s', scale: 1.08 }
     ];
     lanes.forEach(lane => {
       const g = el('g', {}, layer);
