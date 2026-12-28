@@ -112,6 +112,7 @@ window.applyPhoto=(n,e)=>{
 }
 
 matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySelectorAll('img,video').forEach(n=>{if(n._placement)applyPhoto(n,n._placement)}))
+
 // AMBIENT_SEA_SHIPS
 ;(function addAmbientShips(){
   const ns = 'http://www.w3.org/2000/svg';
@@ -121,108 +122,67 @@ matchMedia('(max-width:700px)').addEventListener('change',()=>document.querySele
     if (parent) parent.appendChild(n);
     return n;
   };
-  function ensureGlow(svgEl) {
+  function ensureDefs(svgEl) {
     let defs = svgEl.querySelector('defs');
     if (!defs) defs = el('defs', {}, svgEl);
-    if (defs.querySelector('#ship-glow')) return;
-    const f = el('filter', { id: 'ship-glow', x: '-60%', y: '-60%', width: '220%', height: '220%' }, defs);
-    el('feDropShadow', {
-      dx: 0, dy: 0, stdDeviation: 2.3,
-      'flood-color': '#f5d076', 'flood-opacity': '0.55'
-    }, f);
+    if (defs.querySelector('#vessel-wake-grad')) return;
+    const g = el('linearGradient', { id: 'vessel-wake-grad', x1: '100%', y1: '0%', x2: '0%', y2: '0%' }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#f5d076', 'stop-opacity': '0.50' }, g);
+    el('stop', { offset: '100%', 'stop-color': '#f5d076', 'stop-opacity': '0' }, g);
+    const f = el('filter', { id: 'vessel-glow', x: '-80%', y: '-80%', width: '260%', height: '260%' }, defs);
+    el('feGaussianBlur', { stdDeviation: '1.2', result: 'b' }, f);
+    const m = el('feMerge', {}, f);
+    el('feMergeNode', { in: 'b' }, m);
+    el('feMergeNode', { in: 'SourceGraphic' }, m);
   }
-  function drawContainerShip(parent, scale) {
-    const s = el('g', { transform: `scale(${scale})`, filter: 'url(#ship-glow)' }, parent);
-    // Crisp white & champagne V-wake
-    el('path', {
-      d: 'M -17 -2.6 L -34 -8 M -17 2.6 L -34 8',
-      stroke: 'rgba(255,255,255,0.65)',
-      'stroke-width': '1.25',
-      'stroke-linecap': 'round',
-      fill: 'none'
-    }, s);
-    el('path', {
-      d: 'M -18 0 L -29 0',
-      stroke: 'rgba(245,208,118,0.5)',
+  function drawTelemetryVessel(parent, scale) {
+    const s = el('g', { transform: `scale(${scale})` }, parent);
+    // Short fading gradient wake ribbon
+    el('line', {
+      x1: -20, y1: 0, x2: -4, y2: 0,
+      stroke: 'url(#vessel-wake-grad)',
       'stroke-width': '1.0',
-      'stroke-linecap': 'round',
-      fill: 'none'
+      'stroke-linecap': 'round'
     }, s);
-    // Royal-gold hull with crisp white bevel rim
+    // Compact pulsing radar ring
+    const ring = el('circle', {
+      cx: 0, cy: 0, r: 3.5,
+      fill: 'none',
+      stroke: '#f5d076',
+      'stroke-width': '0.6',
+      opacity: '0.4'
+    }, s);
+    el('animate', { attributeName: 'r', values: '2.8;7.5', dur: '2.8s', repeatCount: 'indefinite' }, ring);
+    el('animate', { attributeName: 'opacity', values: '0.5;0', dur: '2.8s', repeatCount: 'indefinite' }, ring);
+    // Sleek minimal champagne-gold vessel silhouette
     el('path', {
-      d: 'M 21 0 Q 15.5 -6.2 7 -6.4 L -15 -6 Q -18.5 -5.6 -19 0 Q -18.5 5.6 -15 6 L 7 6.4 Q 15.5 6.2 21 0 Z',
-      fill: '#d4a348',
-      stroke: '#ffffff',
-      'stroke-width': '0.95'
+      d: 'M 7.0 0 L 2.2 -2.0 L -6.0 -2.0 L -4.6 0 L -6.0 2.0 L 2.2 2.0 Z',
+      fill: '#f5d076',
+      filter: 'url(#vessel-glow)'
     }, s);
-    // Deep royal-navy inner deck
-    el('path', {
-      d: 'M 17.5 0 Q 13 -4.5 6 -4.8 L -14 -4.4 L -14 4.4 L 6 4.8 Q 13 4.5 17.5 0 Z',
-      fill: '#0b192c'
-    }, s);
-    // Royal-gold, champagne & crisp-white container stacks
-    const cols = [
-      { x: -7.6, c: ['#f5d076', '#ffffff', '#c89738'] },
-      { x: -2.2, c: ['#ffffff', '#e2b454', '#f8f4ea'] },
-      { x:  3.2, c: ['#e2b454', '#f5d076', '#ffffff'] },
-      { x:  8.6, c: ['#ffffff', '#c89738', '#f5d076'] }
-    ];
-    cols.forEach(col => {
-      col.c.forEach((fill, row) => {
-        el('rect', {
-          x: col.x,
-          y: -3.9 + row * 2.75,
-          width: 4.8,
-          height: 2.25,
-          rx: 0.3,
-          fill,
-          stroke: '#081525',
-          'stroke-width': '0.4'
-        }, s);
-      });
-    });
-    // Crisp white bridge / superstructure at stern
-    el('rect', {
-      x: -15.2,
-      y: -4.1,
-      width: 5.4,
-      height: 8.2,
-      rx: 0.8,
-      fill: '#ffffff',
-      stroke: '#0b192c',
-      'stroke-width': '0.55'
-    }, s);
-    el('rect', {
-      x: -13.9,
-      y: -2.7,
-      width: 2.2,
-      height: 5.4,
-      rx: 0.3,
-      fill: '#13294b'
-    }, s);
-    // Glowing gold bow crest accent
-    el('circle', { cx: 16, cy: 0, r: 1.4, fill: '#fff8db' }, s);
+    // Crisp pinpoint bridge light
+    el('circle', { cx: 1.3, cy: 0, r: 0.9, fill: '#ffffff' }, s);
   }
   function mount() {
     const svgEl = document.querySelector('svg#map, #routes svg');
     if (!svgEl || svgEl.querySelector('.ambient-ships')) return;
-    ensureGlow(svgEl);
-    const layer = el('g', { class: 'ambient-ships', 'pointer-events': 'none', opacity: '1' }, svgEl);
+    ensureDefs(svgEl);
+    const layer = el('g', { class: 'ambient-ships', 'pointer-events': 'none', opacity: '0.9' }, svgEl);
     const lanes = [
-      // Mid-Indian Ocean (south of India, well clear of Sri Lanka & Africa)
-      { d: 'M 665 322 Q 715 342 758 324 Q 718 302 665 322', dur: '34s', scale: 0.92 },
-      // South-East Indian Ocean (between Madagascar and Western Australia)
-      { d: 'M 690 382 Q 750 404 796 382 Q 748 360 690 382', dur: '40s', scale: 0.90 },
-      // South Atlantic (wide open ocean between South America and Africa)
-      { d: 'M 435 345 Q 478 395 458 430 Q 418 392 435 345', dur: '42s', scale: 0.94 },
-      // North Atlantic (open water between US East Coast and Europe/Africa)
-      { d: 'M 335 205 Q 382 188 415 215 Q 375 232 335 205', dur: '36s', scale: 0.88 },
-      // Southern / Tasman Ocean (south-west/south of Australia, well off coast)
-      { d: 'M 815 442 Q 868 458 912 438 Q 865 422 815 442', dur: '44s', scale: 0.90 }
+      // Mid-Indian Ocean
+      { d: 'M 665 322 Q 715 342 758 324 Q 718 302 665 322', dur: '34s', scale: 0.68 },
+      // South-East Indian Ocean
+      { d: 'M 690 382 Q 750 404 796 382 Q 748 360 690 382', dur: '40s', scale: 0.62 },
+      // South Atlantic
+      { d: 'M 435 345 Q 478 395 458 430 Q 418 392 435 345', dur: '42s', scale: 0.70 },
+      // North Atlantic
+      { d: 'M 335 205 Q 382 188 415 215 Q 375 232 335 205', dur: '36s', scale: 0.62 },
+      // Southern / Tasman Ocean
+      { d: 'M 815 442 Q 868 458 912 438 Q 865 422 815 442', dur: '44s', scale: 0.64 }
     ];
     lanes.forEach(lane => {
       const g = el('g', {}, layer);
-      drawContainerShip(g, lane.scale);
+      drawTelemetryVessel(g, lane.scale);
       el('animateMotion', {
         path: lane.d,
         dur: lane.dur,
