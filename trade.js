@@ -49,7 +49,7 @@ function draw(routes,idx=selected){
  link.onclick=e=>{e.preventDefault();form.elements.destination.value=picked.to.country;prefill('port',picked.to.name)}
  for(const i of active){
  const r=routes[i],b=document.createElement('button')
- b.textContent=r.label||(active.some(j=>j!==i&&routes[j].to.name===r.to.name)?r.from.name+' – '+r.to.name:r.to.name)
+ b.textContent=r.label||r.to.name
  b.title=r.from.name+' to '+r.to.name;b.dataset.route=i;b.setAttribute('aria-pressed',i===selected);b.onclick=()=>{draw(routes,i);part('ports').querySelector('[data-route="'+i+'"]')?.focus({preventScroll:true})};ports.append(b)
  }
  for(const i of [...active.filter(j=>j!==selected),selected]){
